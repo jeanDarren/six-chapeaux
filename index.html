@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Les six chapeaux – Journée d’intégration</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#14202E;color:#fff;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:20px 18px 26px}
+h1{font-size:30px;line-height:1.1;margin:8px 0;font-weight:800}
+h2{font-size:22px;line-height:1.25;margin:6px 0 14px;font-weight:700}
+p{font-size:17px;line-height:1.45;margin:8px 0}
+.petit{font-size:14px;color:#B8C4D0}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.go{background:#F2B705;color:#14202E;font-weight:800;font-size:20px;padding:16px;border-radius:14px;width:100%;margin:18px 0}
+.rep{display:block;width:100%;text-align:left;background:#22344A;font-size:17px;line-height:1.3;padding:15px 16px;border-radius:14px;margin:9px 0}
+.rep:active{background:#30486A}
+.barre{height:6px;background:#22344A;border-radius:3px;overflow:hidden;margin:4px 0 14px}
+.barre i{display:block;height:100%;background:#F2B705}
+.res{border-radius:20px;padding:18px;margin-top:6px;text-align:center;color:#14202E}
+.res svg{width:64%;max-width:240px;height:auto}
+.res h1{font-size:34px;margin:4px 0 0}
+.res .mot{font-size:21px;font-weight:700;margin:0}
+.rang{display:flex;gap:6px;margin:14px 0;background:#E9ECEF;border-radius:14px;padding:10px 8px}
+.rang svg{flex:1;min-width:0;width:auto;max-width:none;height:auto}
+.bloc{background:#22344A;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:17px;line-height:1.4}
+.bloc b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#F2B705;margin-bottom:2px}
+.leve{font-size:19px;font-weight:700;text-align:center;margin:18px 0 6px}
+.lien{background:none;color:#B8C4D0;text-decoration:underline;font-size:15px;margin:14px auto 0;display:block}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var ORD=['blanc','rouge','noir','jaune','vert','bleu'];
+var H={
+blanc:{mot:'Les faits',c:'#FFFFFF',d:'#C9CDD2',b:'#9AA1A9',f:'#E9ECEF',r:'Tu veux des faits et des chiffres avant de décider.',e:'Grâce à toi, on connaît le budget et le nombre de places.',a:'rouge',s:'Demande aussi aux autres ce qu’ils ressentent.'},
+rouge:{mot:'Les émotions',c:'#D92B2B',d:'#A11A1A',b:'#7A1010',f:'#FBE1E1',r:'Tu dis ce que tu ressens, et tu sens l’ambiance du groupe.',e:'Grâce à toi, on sait si la journée fait vraiment envie.',a:'blanc',s:'Vérifie les chiffres avant de t’emballer.'},
+noir:{mot:'Les risques',c:'#3A3A40',d:'#17171A',b:'#000000',f:'#D9DADD',r:'Tu vois tout de suite ce qui peut mal tourner.',e:'Grâce à toi, il y a toujours un plan B.',a:'jaune',s:'Cherche aussi ce qui peut bien se passer.'},
+jaune:{mot:'Les avantages',c:'#F2B705',d:'#C28F00',b:'#8F6A00',f:'#FFF2C2',r:'Tu vois d’abord le bon côté.',e:'Grâce à toi, tout le monde reste motivé.',a:'noir',s:'Pense aussi à ce qui peut mal tourner.'},
+vert:{mot:'Les idées',c:'#1FA24C',d:'#157A38',b:'#0D5225',f:'#DCF3E3',r:'Tu proposes toujours autre chose.',e:'Grâce à toi, la journée ne ressemble pas à celle de l’an dernier.',a:'bleu',s:'Une idée a besoin d’un plan.'},
+bleu:{mot:'L’organisation',c:'#1F6FD0',d:'#17539B',b:'#0F3768',f:'#DCE8FA',r:'Tu organises avant d’agir.',e:'Grâce à toi, chacun sait quoi faire et quand.',a:'vert',s:'Laisse aussi une place aux idées nouvelles.'}
+};
+var Q=[
+['On te confie l’organisation. Ta première réaction ?',{blanc:'« Combien on est ? Quel budget ? »',rouge:'« J’ai déjà hâte d’y être ! »',noir:'« Et s’il pleut ce jour-là ? »',jaune:'« Ça va souder toute la promo. »',vert:'« Et si on faisait un truc jamais fait ? »',bleu:'« D’abord, on fait la liste des tâches. »'}],
+['Il faut choisir le lieu. Tu dis :',{blanc:'« Je compare les prix et les distances. »',rouge:'« Moi, la mer, je le sens bien. »',noir:'« Trop loin : on va rentrer tard. »',jaune:'« Là-bas, tout le monde pourra participer. »',vert:'« Et si on changeait de lieu cette année ? »',bleu:'« On propose trois lieux et on vote. »'}],
+['Des étudiants viennent d’arriver d’un autre pays. Tu penses :',{blanc:'« Combien sont-ils ? De quels pays ? »',rouge:'« Ils doivent se sentir un peu seuls. »',noir:'« Ils risquent de rester entre eux. »',jaune:'« C’est une chance : on va apprendre d’eux. »',vert:'« On mélange les équipes par pays. »',bleu:'« Un ancien accompagne chaque nouveau. »'}],
+['La veille, la météo annonce de la pluie. Tu fais quoi ?',{blanc:'« Je regarde les prévisions, heure par heure. »',rouge:'« Ça me stresse, et je le dis. »',noir:'« Je l’avais dit : il fallait un plan B. »',jaune:'« Sous la pluie, on se rapproche encore plus. »',vert:'« On en fait un tournoi à l’abri. »',bleu:'« On réunit l’équipe et on décide en dix minutes. »'}],
+['La journée est finie. Le lendemain, tu…',{blanc:'« Je compte les présents et les dépenses. »',rouge:'« Je raconte mon meilleur moment. »',noir:'« Je note ce qui a mal marché. »',jaune:'« Je retiens ce qui a bien marché. »',vert:'« J’ai déjà trois idées pour l’an prochain. »',bleu:'« Je fais le bilan avec toute l’équipe. »'}]
+];
+var app=document.getElementById('app'),i=0,rep=[];
+function chap(k){var h=H[k];return '<svg viewBox="0 0 200 126" role="img" aria-label="Chapeau '+k+'"><ellipse cx="100" cy="101" rx="97" ry="22" fill="'+h.d+'"/><ellipse cx="100" cy="96" rx="97" ry="20" fill="'+h.c+'"/><path d="M43 95C45 40 63 14 85 18c9 2 11 10 15 10s6-8 15-10c22-4 40 22 42 77-18 10-96 10-114 0z" fill="'+h.c+'"/><path d="M43 95c18 10 96 10 114 0l-1-16c-19 10-93 10-112 0z" fill="'+h.b+'"/></svg>';}
+function rang(){return '<div class="rang">'+ORD.map(function(k){return chap(k);}).join('')+'</div>';}
+function melange(a){for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[k];a[k]=t;}return a;}
+function montre(x){app.innerHTML=x;window.scrollTo(0,0);}
+function accueil(){i=0;rep=[];montre('<p class="petit">Exposé de Français 9</p><h1>Les six chapeaux</h1>'+rang()+'<h2>Tu organises la prochaine journée d’intégration.</h2><p>5 questions, 1 minute. Choisis la réponse qui te ressemble le plus.</p><button class="go" data-go="1">Commencer</button><p class="petit">Rien n’est enregistré : tes réponses restent sur ton téléphone.</p>');}
+function question(){
+  if(i>=Q.length){resultat();return;}
+  var q=Q[i],ks=melange(ORD.slice());
+  montre('<p class="petit">Question '+(i+1)+' sur '+Q.length+'</p><div class="barre"><i style="width:'+(i/Q.length*100)+'%"></i></div><h2>'+q[0]+'</h2>'+ks.map(function(k){return '<button class="rep" data-k="'+k+'">'+q[1][k]+'</button>';}).join(''));
+}
+function resultat(){
+  var n={},max=0,k;
+  rep.forEach(function(x){n[x]=(n[x]||0)+1;});
+  for(k in n){if(n[k]>max){max=n[k];}}
+  var tete=rep.filter(function(x,j){return n[x]===max&&rep.indexOf(x)===j;});
+  var fin='<button class="lien" data-re="1">Recommencer</button>';
+  if(max<2){
+    montre('<p class="petit">Ton résultat</p><div class="res" style="background:#E9ECEF">'+rang()+'<h1>Plusieurs couleurs</h1><p class="mot">Tu changes de chapeau à chaque question</p></div><div class="bloc"><b>Ton premier réflexe</b>Tu n’en as pas un seul : tu regardes le problème de plusieurs côtés.</div><div class="bloc"><b>Dans l’équipe</b>Tu peux aider les autres à changer de chapeau.</div><div class="bloc"><b>C’est la méthode</b>Un chapeau à la fois, et on les met tous.</div><p class="leve">Garde cet écran. Lève la main quand on appelle « plusieurs couleurs ».</p>'+fin);
+    return;
+  }
+  k=tete[0];var h=H[k];
+  montre('<p class="petit">Ton résultat</p><div class="res" style="background:'+h.f+'">'+chap(k)+'<h1>Chapeau '+k+'</h1><p class="mot">'+h.mot+'</p></div><div class="bloc"><b>Ton premier réflexe</b>'+h.r+'</div><div class="bloc"><b>Dans l’équipe</b>'+h.e+'</div><div class="bloc"><b>À essayer : le chapeau '+h.a+'</b>'+h.s+'</div>'+(tete[1]?'<p class="petit">Tu mets presque autant le chapeau '+tete[1]+'.</p>':'')+'<p class="leve">Garde cet écran. Lève la main quand on appelle ta couleur.</p>'+fin);
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button');
+  if(!b){return;}
+  if(b.dataset.re){accueil();return;}
+  if(b.dataset.go){question();return;}
+  if(b.dataset.k){rep.push(b.dataset.k);i++;question();}
+});
+accueil();
+</script>
+</body>
+</html>
